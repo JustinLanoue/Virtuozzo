@@ -1,0 +1,2416 @@
+openapi: 3.0.0
+info:
+  title: Compute API
+  version: 1.0.0
+  description: ''
+servers:
+  - url: '{{IP}}:{{NOVA_V2_PORT}}'
+  - url: https://{{IP}}:9696
+  - url: https://10.2.75.100:5000
+  - url: https://10.2.75.100:8776
+paths:
+  /:
+    get:
+      summary: List All Major Versions
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - API Versions
+      description: /
+  /{NOVA_API_VERSION}/:
+    get:
+      summary: Show Details of Specific API Version
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - API Versions
+      description: /{api_version}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-assisted-volume-snapshots:
+    get:
+      summary: Create Assisted Volume Snapshots
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Assisted volume snapshots
+      description: /os-assisted-volume-snapshots
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-assisted-volume-snapshots/{snapshot_id}:
+    delete:
+      summary: Delete Assisted Volume Snapshot
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Assisted volume snapshots
+      description: /os-assisted-volume-snapshots/{snapshot_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: snapshot_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{snapshot_id}}'
+  /{NOVA_API_VERSION}/os-availability-zone:
+    get:
+      summary: Get Availability Zone Information
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Availability zone
+      description: /os-availability-zone
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-availability-zone/detail:
+    get:
+      summary: Get Detailed Availability Zone Information
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Availability zone
+      description: /os-availability-zone/detail
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-cells:
+    get:
+      summary: List Cells
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Cells (Not-Implemented)
+      description: /os-cells
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+    post:
+      summary: Create Cell
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Cells (Not-Implemented)
+      description: /os-cells
+  /{NOVA_API_VERSION}/os-cloudpipe:
+    get:
+      summary: List Cloudpipes
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Cloudpipe
+      description: /os-cloudpipe
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+    post:
+      summary: Create Cloudpipe
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Cloudpipe
+      description: /os-cloudpipe
+  /{NOVA_API_VERSION}/os-cloudpipe/configure-project:
+    post:
+      summary: Update Cloudpipe
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Cloudpipe
+      description: /os-cloudpipe/configure-project
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-services:
+    get:
+      summary: List Compute Services
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          required: false
+          deprecated: false
+          schema: {}
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Compute services
+      description: /os-services
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-services/disable:
+    put:
+      summary: Disable Scheduling For A Compute Service
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Compute services
+      description: /os-services/disable
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-services/disable-log-reason:
+    put:
+      summary: Log Disabled Compute Service Information
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Compute services
+      description: /os-services/disable-log-reason
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-services/enable:
+    put:
+      summary: Enable Scheduling For A Compute Service
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Compute services
+      description: /os-services/enable
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-services/force-down:
+    put:
+      summary: Update Forced Down
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Compute services
+      description: /os-services/force-down
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-services/{service_id}:
+    delete:
+      summary: Delete Compute Service
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Compute services
+      description: /os-services/{service_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: service_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{service_id}}'
+  /{NOVA_API_VERSION}/os-server-external-events:
+    post:
+      summary: Run Events
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Create external events
+      description: /os-server-external-events
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/flavors:
+    get:
+      summary: List Flavors
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors
+      description: /flavors
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+    post:
+      summary: Create Flavor
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors
+      description: /flavors
+  /{NOVA_API_VERSION}/flavors/detail:
+    get:
+      summary: List Flavors With Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors
+      description: /flavors/detail
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/flavors/detail/{flavor_id}:
+    get:
+      summary: Show Flavor Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors
+      description: /flavors/detail/{flavor_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: flavor_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{flavor_id}}'
+    delete:
+      summary: Delete Flavor
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors
+      description: /flavors/detail/{flavor_id}
+  /{NOVA_API_VERSION}/flavors/{flavor_id}/os-flavor-access:
+    get:
+      summary: List Flavor Access Information For Given Flavor
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors access
+      description: /flavors/{flavor_id}/os-flavor-access
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: flavor_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{flavor_id}}'
+  /{NOVA_API_VERSION}/flavors/{flavor_id}/action:
+    post:
+      summary: Add Flavor Access To Tenant (addTenantAccess Action)
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors access
+      description: /flavors/{flavor_id}/action
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: flavor_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{flavor_id}}'
+  /{NOVA_API_VERSION}/flavors/{flavor_id}/os-extra_specs:
+    get:
+      summary: List Extra Specs For A Flavor
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors extra-specs
+      description: /flavors/{flavor_id}/os-extra_specs
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: flavor_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{flavor_id}}'
+    post:
+      summary: Create Extra Specs For A Flavor
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors extra-specs
+      description: /flavors/{flavor_id}/os-extra_specs
+  /{NOVA_API_VERSION}/flavors/{flavor_id}/os-extra_specs/{flavor_extra_spec_key}:
+    get:
+      summary: Show An Extra Spec For A Flavor
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors extra-specs
+      description: /flavors/{flavor_id}/os-extra_specs/{flavor_extra_spec_key}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: flavor_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{flavor_id}}'
+      - name: flavor_extra_spec_key
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{flavor_extra_spec_key}}'
+    put:
+      summary: Update An Extra Spec For A Flavor
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors extra-specs
+      description: /flavors/{flavor_id}/os-extra_specs/{flavor_extra_spec_key}
+    delete:
+      summary: Delete An Extra Spec For A Flavor
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Flavors extra-specs
+      description: /flavors/{flavor_id}/os-extra_specs/{flavor_extra_spec_key}
+  /{NOVA_API_VERSION}/os-agents:
+    get:
+      summary: List Agent Builds
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Guest agents
+      description: /os-agents
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+    post:
+      summary: Create Agent Build
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Guest agents
+      description: /os-agents
+  /{NOVA_API_VERSION}/os-agents/{agent_build_id}:
+    post:
+      summary: Update Agent Build
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Guest agents
+      description: /os-agents/{agent_build_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: agent_build_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{agent_build_id}}'
+    delete:
+      summary: Delete Agent Build
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Guest agents
+      description: /os-agents/{agent_build_id}
+  /{NOVA_API_VERSION}/os-aggregates:
+    get:
+      summary: List Aggregates
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Host aggregates
+      description: /os-aggregates
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+    post:
+      summary: Create Aggregate
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Host aggregates
+      description: /os-aggregates
+  /{NOVA_API_VERSION}/os-aggregates/{aggregate_id}:
+    get:
+      summary: Show Aggregate Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Host aggregates
+      description: /os-aggregates/{aggregate_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: aggregate_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{aggregate_id}}'
+    put:
+      summary: Update Aggregate
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Host aggregates
+      description: /os-aggregates/{aggregate_id}
+    delete:
+      summary: Delete Aggregate
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Host aggregates
+      description: /os-aggregates/{aggregate_id}
+  /{NOVA_API_VERSION}/os-aggregates/{aggregate_id}/action:
+    post:
+      summary: Add Host
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Host aggregates
+      description: /os-aggregates/{aggregate_id}/action
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: aggregate_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{aggregate_id}}'
+  /{NOVA_API_VERSION}/os-hosts:
+    get:
+      summary: List Hosts
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hosts
+      description: /os-hosts
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-hosts/{host_name}:
+    get:
+      summary: Show Host Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hosts
+      description: /os-hosts/{host_name}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: host_name
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{host_name}}'
+    put:
+      summary: Update Host status
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hosts
+      description: /os-hosts/{host_name}
+  /{NOVA_API_VERSION}/os-hosts/{host_name}/reboot:
+    get:
+      summary: Reboot Host
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hosts
+      description: /os-hosts/{host_name}/reboot
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: host_name
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{host_name}}'
+  /{NOVA_API_VERSION}/os-hosts/{host_name}/shutdown:
+    get:
+      summary: Shut Down Host
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hosts
+      description: /os-hosts/{host_name}/shutdown
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: host_name
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{host_name}}'
+  /{NOVA_API_VERSION}/os-hosts/{host_name}/startup:
+    get:
+      summary: Start Host
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hosts
+      description: /os-hosts/{host_name}/startup
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: host_name
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{host_name}}'
+  /{NOVA_API_VERSION}/os-hypervisors:
+    get:
+      summary: List Hypervisors
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hypervisors
+      description: /os-hypervisors
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-hypervisors/detail:
+    get:
+      summary: List Hypervisors Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hypervisors
+      description: /os-hypervisors/detail
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-hypervisors/statistics:
+    get:
+      summary: Show Hypervisor Statistics
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hypervisors
+      description: /os-hypervisors/statistics
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-hypervisors/{hypervisor_id}:
+    get:
+      summary: Show Hypervisor Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hypervisors
+      description: /os-hypervisors/{hypervisor_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: hypervisor_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{hypervisor_id}}'
+  /{NOVA_API_VERSION}/os-hypervisors/{hypervisor_id}/uptime:
+    get:
+      summary: Show Hypervisor Uptime
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hypervisors
+      description: /os-hypervisors/{hypervisor_id}/uptime
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: hypervisor_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{hypervisor_id}}'
+  /{NOVA_API_VERSION}/os-hypervisors/{hypervisor_id}/search:
+    get:
+      summary: Search Hypervisor
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hypervisors
+      description: /os-hypervisors/{hypervisor_id}/search
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: hypervisor_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{hypervisor_id}}'
+  /{NOVA_API_VERSION}/os-hypervisors/{hypervisor_id}/servers:
+    get:
+      summary: List Hypervisor Servers
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Hypervisors
+      description: /os-hypervisors/{hypervisor_id}/servers
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: hypervisor_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{hypervisor_id}}'
+  /{NOVA_API_VERSION}/os-keypairs:
+    get:
+      summary: List Keypairs
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Keypairs
+      description: /os-keypairs
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+    post:
+      summary: Create Or Import Keypair
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Keypairs
+      description: /os-keypairs
+  /{NOVA_API_VERSION}/os-keypairs/{keypair_name}:
+    get:
+      summary: Show Keypair Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Keypairs
+      description: /os-keypairs/{keypair_name}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: keypair_name
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{keypair_name}}'
+    delete:
+      summary: Delete Keypair
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Keypairs
+      description: /os-keypairs/{keypair_name}
+  /{NOVA_API_VERSION}/limits:
+    get:
+      summary: Show Rate And Absolute Limits
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Limits
+      description: /limits
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-migrations:
+    get:
+      summary: List Migrations
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Migrations
+      description: /os-migrations
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/servers/{server_id}/os-server-password:
+    get:
+      summary: List Port Interfaces
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Port interfaces
+      description: /servers/{server_id}/os-interface
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+  /{NOVA_API_VERSION}/servers/{server_id}/os-interface:
+    post:
+      summary: Create Interface
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Port interfaces
+      description: /servers/{server_id}/os-interface
+    parameters:
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 51b6944c-7a19-443c-8339-c66f538cf12b
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+    delete:
+      summary: Clear Admin Password
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers password
+      description: /servers/{server_id}/os-server-password
+    get:
+      summary: List Virtual Interfaces
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          required: false
+          deprecated: false
+          schema: {}
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers virtual interfaces
+      description: /servers/{server_id}/os-virtual-interfaces
+  /{NOVA_API_VERSION}/servers/{server_id}/os-interface/{port_id}:
+    get:
+      summary: Show Port Interface Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Port interfaces
+      description: /servers/{server_id}/os-interface/{port_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+      - name: port_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{port_id}}'
+    delete:
+      summary: Detach Interface
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Port interfaces
+      description: /servers/{server_id}/os-interface/{port_id}
+  /{NOVA_API_VERSION}/os-quota-sets/{tenant_id}:
+    get:
+      summary: Show A Quota
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Quota sets
+      description: /os-quota-sets/{tenant_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: tenant_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{tenant_id}}'
+    put:
+      summary: Update Quotas
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Quota sets
+      description: /os-quota-sets/{tenant_id}
+    delete:
+      summary: Revert Quotas To Defaults
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Quota sets
+      description: /os-quota-sets/{tenant_id}
+  /{NOVA_API_VERSION}/os-quota-sets/{tenant_id}/defaults:
+    get:
+      summary: List Default Quotas For Tenant
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Quota sets
+      description: /os-quota-sets/{tenant_id}/defaults
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: tenant_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{tenant_id}}'
+  /{NOVA_API_VERSION}/os-quota-sets/{tenant_id}/detail:
+    get:
+      summary: Show The Detail of Quota
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Quota sets
+      description: /os-quota-sets/{tenant_id}/detail
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: tenant_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{tenant_id}}'
+  /{NOVA_API_VERSION}/servers/{server_id}/consoles:
+    get:
+      summary: Lists Consoles
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server consoles
+      description: /servers/{server_id}/consoles
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+    post:
+      summary: Create Console
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server consoles
+      description: /servers/{server_id}/consoles
+  /{NOVA_API_VERSION}/servers/{server_id}/consoles/{console_id}:
+    get:
+      summary: Show Console Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server consoles
+      description: /servers/{server_id}/consoles/{console_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+      - name: console_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{console_id}}'
+    delete:
+      summary: Delete Console
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server consoles
+      description: /servers/{server_id}/consoles/{console_id}
+  /{NOVA_API_VERSION}/servers/{server_id}/os-console-auth-token:
+    get:
+      summary: Show Console Authentication Token
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server consoles
+      description: /servers/{server_id}/os-console-auth-token
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+  /{NOVA_API_VERSION}/os-server-groups:
+    get:
+      summary: List Server Groups
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server groups
+      description: /os-server-groups
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+    post:
+      summary: reate Server Group
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server groups
+      description: /os-server-groups
+  /{NOVA_API_VERSION}/os-server-groups/{[server_group_id}}:
+    get:
+      summary: Show Server Group Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server groups
+      description: /os-server-groups/{server_group_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+    delete:
+      summary: Delete Server Group
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server groups
+      description: /os-server-groups/{server_group_id}
+  /{NOVA_API_VERSION}/servers/{server_id}/metadata:
+    get:
+      summary: List All Metadata
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server metadata
+      description: /servers/{server_id}/metadata
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+    post:
+      summary: Update Metadata Items
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server metadata
+      description: /servers/{server_id}/metadata
+    put:
+      summary: Create Or Replace Metadata Items
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server metadata
+      description: /servers/{server_id}/metadata
+  /{NOVA_API_VERSION}/servers/{server_id}/metadata/{key}:
+    get:
+      summary: Show Metadata Item Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server metadata
+      description: /servers/{server_id}/metadata/{key}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{key}}'
+    put:
+      summary: Create Or Update Metadata Item
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server metadata
+      description: /servers/{server_id}/metadata/{key}
+    delete:
+      summary: Delete Metadata Item
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server metadata
+      description: /servers/{server_id}/metadata/{key}
+  /{NOVA_API_VERSION}/servers/{server_id}/tags:
+    get:
+      summary: List Tags
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server tags
+      description: /servers/{server_id}/tags
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+    put:
+      summary: Replace Tags
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server tags
+      description: /servers/{server_id}/tags
+    delete:
+      summary: Delete All Tags
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server tags
+      description: /servers/{server_id}/tags
+  /{NOVA_API_VERSION}/servers/{server_id}/tags/{tag}:
+    get:
+      summary: Check Tag Existence
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server tags
+      description: /servers/{server_id}/tags/{tag}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+      - name: tag
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{tag}}'
+    put:
+      summary: Add a Single Tag
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server tags
+      description: /servers/{server_id}/tags/{tag}
+    delete:
+      summary: Delete a Single Tag
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server tags
+      description: /servers/{server_id}/tags/{tag}
+  /{NOVA_API_VERSION}/os-instance_usage_audit_log:
+    get:
+      summary: List Server Usage Audits For An Tenant
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server usage audit log
+      description: /os-hypervisors
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-instance_usage_audit_log/{before_timestamp}:
+    get:
+      summary: List Usage Audits Before Specified Time
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Server usage audit log
+      description: /os-hypervisors/{before_timestamp}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: before_timestamp
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{before_timestamp}}'
+  /{NOVA_API_VERSION}/servers:
+    get:
+      summary: ' List Servers'
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+        - name: X-Effective-User-ID
+          in: header
+          required: false
+          deprecated: false
+          schema: {}
+        - name: X-Effective-Project-ID
+          in: header
+          required: false
+          deprecated: false
+          schema: {}
+      responses: {}
+      tags:
+        - Servers
+      description: /servers
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+    post:
+      summary: Create Server*
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers
+      description: /servers
+  /v2.0/routers:
+    get:
+      summary: List Routers
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+        - name: X-Effective-User-ID
+          in: header
+          schema:
+            type: string
+        - name: X-Effective-Project-ID
+          in: header
+          schema:
+            type: string
+      responses: {}
+      tags:
+        - Servers
+      description: /servers
+  /{NOVA_API_VERSION}/servers/detail:
+    get:
+      summary: ' List Servers Detailed'
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers
+      description: /servers/detail
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/servers/{server_id}:
+    get:
+      summary: Show Server Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers
+      description: /servers/{server_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+    put:
+      summary: Update Server*
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers
+      description: /servers/{server_id}
+    delete:
+      summary: Delete Server
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers
+      description: /servers/{server_id}
+  /{NOVA_API_VERSION}/servers/{server_id}/action:
+    post:
+      summary: Add (Associate) Floating Ip (addFloatingIp Action)
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers - run an action
+      description: /servers/{server_id}/action
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+  /{NOVA_API_VERSION}/servers/{server_id}/ips:
+    get:
+      summary: List Ips
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          required: false
+          deprecated: false
+          schema: {}
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers IPs
+      description: /servers/{server_id}/ips
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+  /{NOVA_API_VERSION}/servers/{server_id}/ips/{network_label}:
+    get:
+      summary: Show Ip Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers IPs
+      description: /servers/{server_id}/ips/{network_label}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+      - name: network_label
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{network_label}}'
+  /{NOVA_API_VERSION}/servers/{server_id}/os-security-groups:
+    get:
+      summary: List Security Groups By Server
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers Security Groups
+      description: /servers/{server_id}/os-security-groups
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+  /{NOVA_API_VERSION}/servers/{server_id}/os-instance-actions:
+    get:
+      summary: List Actions For Server
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers actions
+      description: /servers/{server_id}/os-instance-actions
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+  /{NOVA_API_VERSION}/servers/{server_id}/os-instance-actions/{request_id}:
+    get:
+      summary: Show Server Action Details
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers actions
+      description: /servers/{server_id}/os-instance-actions/{request_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{request_id}}'
+  /{NOVA_API_VERSION}/servers/{server_id}/diagnostics:
+    get:
+      summary: Show Server Diagnostics
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers diagnostics
+      description: /servers/{server_id}/diagnostics
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+  /{NOVA_API_VERSION}/servers/{server_id}/os-volume_attachments:
+    get:
+      summary: List volume attachments for an instance
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers with volume attachments
+      description: /servers/{server_id}/os-volume_attachments
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+    post:
+      summary: Attach a volume to an instance
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers with volume attachments
+      description: /servers/{server_id}/os-volume_attachments
+  /{NOVA_API_VERSION}/servers/{server_id}/os-volume_attachments/{attachment_id}:
+    get:
+      summary: Show a detail of a volume attachment
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers with volume attachments
+      description: /servers/{server_id}/os-volume_attachments/{attachment_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: server_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{server_id}}'
+      - name: attachment_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{attachment_id}}'
+    put:
+      summary: Update a volume attachment
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers with volume attachments
+      description: /servers/{server_id}/os-volume_attachments/{attachment_id}
+    delete:
+      summary: Detach a volume from an instance
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Servers with volume attachments
+      description: /servers/{server_id}/os-volume_attachments/{attachment_id}
+  /{NOVA_API_VERSION}/os-simple-tenant-usage:
+    get:
+      summary: List Tenant Usage For All Tenants
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Usage reports
+      description: /os-simple-tenant-usage
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+  /{NOVA_API_VERSION}/os-simple-tenant-usage/{tenant_id}:
+    get:
+      summary: Show Usage Details For Tenant
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+      tags:
+        - Usage reports
+      description: /os-simple-tenant-usage/{tenant_id}
+    parameters:
+      - name: NOVA_API_VERSION
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{NOVA_API_VERSION}}'
+      - name: tenant_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '{{tenant_id}}'
+  /v3/auth/tokens:
+    post:
+      summary: Authenticate
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                auth:
+                  type: object
+                  properties:
+                    identity:
+                      type: object
+                      properties:
+                        methods:
+                          type: array
+                          items:
+                            type: string
+                        password:
+                          type: object
+                          properties:
+                            user:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                domain:
+                                  type: object
+                                  properties:
+                                    id:
+                                      type: string
+                                password:
+                                  type: string
+                    scope:
+                      type: object
+                      properties:
+                        project:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            domain:
+                              type: object
+                              properties:
+                                id:
+                                  type: string
+            example:
+              auth:
+                identity:
+                  methods:
+                    - password
+                  password:
+                    user:
+                      name: admin
+                      domain:
+                        id: default
+                      password: +4g{pqHu!E8e>R#-F4WPq}jb)s?GyDcM
+                scope:
+                  project:
+                    name: admin
+                    domain:
+                      id: default
+  /v3/domains:
+    get:
+      summary: List Domains
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+  /v3/projects:
+    get:
+      summary: List Projects
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+    post:
+      summary: Project
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+  /v3/{project_id}/snapshots:
+    get:
+      summary: List Project Snapshots
+      parameters:
+        - name: X-Auth-Token
+          in: header
+          schema:
+            type: string
+          example: '{{TOKEN}}'
+      responses: {}
+    parameters:
+      - name: project_id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 9edd330ba13647e1957536aaf52d6273
